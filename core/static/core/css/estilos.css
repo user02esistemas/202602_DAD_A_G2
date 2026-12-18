@@ -1,0 +1,3270 @@
+
+:root {
+    --verde: #183c33;
+    --verde-claro: #245749;
+    --dorado: #d6b477;
+    --fondo: #f3f5f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+}
+
+.contenedor-login {
+    min-height: 100vh;
+    display: flex;
+}
+
+.panel-presentacion {
+    width: 50%;
+    background: linear-gradient(
+        135deg,
+        #102b24,
+        #245749
+    );
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8%;
+}
+
+.marca {
+    color: var(--dorado);
+    letter-spacing: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.panel-presentacion h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.panel-presentacion p {
+    font-size: 18px;
+    color: #d5e3dd;
+    line-height: 1.8;
+}
+
+.modulos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.modulos span {
+    border: 1px solid #70988b;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.panel-login {
+    width: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.formulario-login {
+    width: 100%;
+    max-width: 400px;
+}
+
+.formulario-login h2 {
+    color: var(--verde);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-control {
+    min-height: 52px;
+    border-radius: 9px;
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(36, 87, 73, 0.12);
+}
+
+.btn-login {
+    background: var(--verde);
+    color: white;
+    min-height: 52px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-login:hover {
+    background: var(--verde-claro);
+    color: white;
+}
+
+.pie-login {
+    text-align: center;
+    color: #88918e;
+    font-size: 13px;
+    margin-top: 35px;
+}
+
+@media (max-width: 768px) {
+
+    .contenedor-login {
+        flex-direction: column;
+    }
+
+    .panel-presentacion {
+        width: 100%;
+        padding: 40px 30px;
+    }
+
+    .panel-presentacion h1 {
+        font-size: 30px;
+    }
+
+    .panel-login {
+        width: 100%;
+        padding: 45px 25px;
+    }
+
+}
+
+
+/* ==========================================
+   PANEL PRINCIPAL
+========================================== */
+
+.sistema-panel {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: #183c33;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-marca {
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 1px;
+    color: #d6b477;
+}
+
+.sidebar-subtitulo {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #a9c4ba;
+}
+
+.perfil-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 5px;
+}
+
+.perfil-sidebar i {
+    font-size: 35px;
+}
+
+.perfil-sidebar small {
+    display: block;
+    color: #a9c4ba;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.menu-titulo {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #a9c4ba;
+    margin: 15px 8px;
+}
+
+.menu-opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 6px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu-opcion:hover,
+.menu-opcion.activa {
+    background: #2b594c;
+}
+
+.btn-salir {
+    margin-top: auto;
+    color: white;
+    border: 1px solid #70988b;
+    padding: 12px;
+}
+
+.btn-salir:hover {
+    background: #a83232;
+    color: white;
+    border-color: #a83232;
+}
+
+.contenido-panel {
+    flex: 1;
+    min-width: 0;
+    background: #f3f5f4;
+}
+
+.barra-superior {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e4e7e5;
+}
+
+.area-trabajo {
+    padding: 30px;
+}
+
+.bienvenida-panel {
+    margin-bottom: 30px;
+}
+
+.bienvenida-panel h2 {
+    color: #183c33;
+    font-weight: 700;
+}
+
+.bienvenida-panel p {
+    color: #687570;
+}
+
+.tarjeta-modulo {
+    background: white;
+    border: 1px solid #e2e8e4;
+    border-radius: 13px;
+    padding: 25px;
+    min-height: 180px;
+    height: 100%;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.tarjeta-modulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+}
+
+.icono-modulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e4f0ea;
+    color: #245749;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-modulo h5 {
+    color: #183c33;
+    font-weight: 700;
+}
+
+.tarjeta-modulo p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+
+    .sistema-panel {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .area-trabajo {
+        padding: 20px;
+    }
+
+    .barra-superior {
+        padding: 15px 20px;
+    }
+
+}
+
+
+
+/* ==========================================
+   MODULO DE SALON Y MESAS
+========================================== */
+
+.titulo-modulo {
+    color: #183c33;
+    font-weight: 700;
+}
+
+.plano-mesas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-mesa {
+    border: 1px solid;
+    border-radius: 15px;
+    padding: 25px 15px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tarjeta-mesa:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.tarjeta-mesa:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.icono-mesa {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-mesa h5 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.tarjeta-mesa p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.tarjeta-mesa small {
+    font-size: 12px;
+}
+
+.estado-mesa {
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 15px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+}
+
+
+/* MESA LIBRE */
+
+.mesa-libre {
+    background: #e5f4e9;
+    border-color: #9bc9aa;
+    color: #237342;
+}
+
+
+/* MESA OCUPADA */
+
+.mesa-ocupada {
+    background: #fce8e8;
+    border-color: #d78a8a;
+    color: #b52d2d;
+}
+
+
+/* MESA RESERVADA */
+
+.mesa-reservada {
+    background: #fff2ce;
+    border-color: #dfbd60;
+    color: #9a6908;
+}
+
+
+/* MESA EN LIMPIEZA */
+
+.mesa-limpieza {
+    background: #e9ecef;
+    border-color: #b7bdc4;
+    color: #616971;
+}
+
+
+/* TARJETAS DE RESUMEN */
+
+.resumen-mesa {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.resumen-mesa i {
+    font-size: 30px;
+}
+
+.resumen-mesa small {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.resumen-mesa h3 {
+    margin: 0;
+    font-weight: 700;
+}
+
+
+/* DISENO RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .plano-mesas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 992px) {
+
+    .plano-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .plano-mesas {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   CATALOGO DE PLATOS Y PEDIDOS
+========================================== */
+
+.catalogo-platos {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.tarjeta-plato {
+
+    background: white;
+
+    border: 1px solid #e2e8e4;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition: 0.2s;
+
+}
+
+.tarjeta-plato:hover {
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+}
+
+.imagen-plato {
+
+    height: 140px;
+
+    background: linear-gradient(
+        135deg,
+        #e4f0ea,
+        #c9ddd3
+    );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.imagen-plato i {
+
+    font-size: 55px;
+
+    color: #245749;
+
+}
+
+.informacion-plato {
+
+    padding: 18px;
+
+}
+
+.informacion-plato h5 {
+
+    color: #183c33;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    margin-top: 8px;
+
+}
+
+.informacion-plato p {
+
+    font-size: 13px;
+
+    color: #6b7280;
+
+    min-height: 35px;
+
+}
+
+.precio-plato {
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    color: #237342;
+
+    margin-bottom: 7px;
+
+}
+
+.plato-seleccionado {
+
+    background: #f3f5f4;
+
+    font-weight: 600;
+
+    color: #183c33;
+
+}
+
+.subtotal-plato {
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    margin: 20px 0;
+
+}
+
+.btn-enviar-cocina {
+
+    background: #183c33;
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+}
+
+.btn-enviar-cocina:hover {
+
+    background: #245749;
+
+    color: white;
+
+}
+
+.btn-enviar-cocina:disabled {
+
+    background: #a3aaa6;
+
+    color: white;
+
+    cursor: not-allowed;
+
+}
+
+@media (max-width: 1200px) {
+
+    .catalogo-platos {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .catalogo-platos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* ==========================================
+   MODULO DE COCINA KDS
+========================================== */
+
+.tablero-cocina {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.tarjeta-comanda-kds {
+    background: white;
+    border: 1px solid #dfe7e2;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.encabezado-kds {
+    background: #183c33;
+    color: white;
+    padding: 20px;
+}
+
+.encabezado-kds h4 {
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.encabezado-kds small {
+    color: #c2d9cf;
+}
+
+.platos-comanda-kds {
+    padding: 15px;
+}
+
+.plato-kds {
+    padding: 18px;
+    border: 1px solid #e2e8e4;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #ffffff;
+}
+
+.plato-kds:last-child {
+    margin-bottom: 0;
+}
+
+.plato-kds h5 {
+    font-size: 18px;
+    color: #183c33;
+    font-weight: 700;
+}
+
+.observacion-kds {
+    color: #64716a;
+    font-size: 13px;
+    background: #f3f5f4;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.resumen-kds {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.resumen-kds i {
+    font-size: 32px;
+}
+
+.resumen-kds small {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.resumen-kds h2 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.estado-kds {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* PENDIENTE */
+
+.kds-pendiente {
+    background: #fff2ce;
+    border-color: #dfbd60;
+    color: #946000;
+}
+
+
+/* EN PREPARACION */
+
+.kds-preparacion {
+    background: #e0edfc;
+    border-color: #9abde9;
+    color: #225aa5;
+}
+
+
+/* LISTO */
+
+.kds-listo {
+    background: #e5f4e9;
+    border-color: #9bc9aa;
+    color: #237342;
+}
+
+
+/* CRONOMETRO */
+
+.cronometro-kds {
+    color: #183c33;
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ALERTA DE RETRASO */
+
+.plato-retrasado {
+    border: 2px solid #dc3545;
+    background: #fff5f5;
+}
+
+.plato-retrasado .cronometro-kds {
+    color: #dc3545;
+}
+
+.alerta-retraso {
+    color: #dc3545;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .tablero-cocina {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .tablero-cocina {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ==========================================
+   NUEVO KDS - TABLERO DE TRES COLUMNAS
+========================================== */
+
+#moduloCocina {
+    color: #1e293b;
+}
+
+/* CABECERA */
+
+.cabecera-cocina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cabecera-cocina h3 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.cabecera-cocina p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.acciones-cabecera-kds {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicador-kds {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: white;
+    background: #c62828;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* TABLERO PRINCIPAL */
+
+.tablero-kds-tres {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.columna-kds {
+    min-width: 0;
+    min-height: 600px;
+    background: #eef2f6;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.titulo-columna-kds {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #dbe2ea;
+}
+
+.titulo-columna-kds h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.contador-kds {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 27px;
+    padding: 0 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 20px;
+}
+
+
+/* COLUMNA PENDIENTES */
+
+.columna-pendientes .titulo-columna-kds {
+    color: #c62828;
+}
+
+.columna-pendientes .contador-kds {
+    background: #c62828;
+}
+
+
+/* COLUMNA EN PREPARACION */
+
+.columna-preparacion .titulo-columna-kds {
+    color: #b77900;
+}
+
+.columna-preparacion .contador-kds {
+    background: #f59e0b;
+    color: #1e293b;
+}
+
+
+/* COLUMNA LISTOS */
+
+.columna-listos .titulo-columna-kds {
+    color: #198754;
+}
+
+.columna-listos .contador-kds {
+    background: #198754;
+}
+
+
+/* LISTADO DE COMANDAS */
+
+.lista-kds {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tarjeta-kds-nueva {
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(30, 41, 59, 0.05);
+}
+
+.cabecera-comanda-kds {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px;
+}
+
+.cabecera-comanda-kds h5 {
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.cabecera-comanda-kds small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.cabecera-comanda-kds > i {
+    font-size: 23px;
+    color: #94a3b8;
+}
+
+.cuerpo-comanda-kds {
+    padding: 12px;
+}
+
+
+/* PLATOS */
+
+.item-kds-nuevo {
+    padding: 12px 0;
+    border-bottom: 1px dashed #dce3eb;
+}
+
+.item-kds-nuevo:last-child {
+    border-bottom: none;
+}
+
+.detalle-plato-kds {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cantidad-kds {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.detalle-plato-kds h6 {
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.observacion-plato-kds {
+    color: #c62828;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+
+/* TIEMPOS DE PREPARACION */
+
+.tiempo-plato-kds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.tiempo-plato-kds small {
+    display: block;
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.tiempo-plato-kds strong {
+    color: #1e293b;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.reloj-kds-nuevo[data-inicio] {
+    font-size: 20px;
+}
+
+
+/* BOTONES */
+
+.botones-plato-kds button {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.botones-plato-kds .btn-outline-warning {
+    border-color: #f59e0b;
+    color: #a16207;
+}
+
+.botones-plato-kds .btn-outline-warning:hover {
+    color: #ffffff;
+    background: #d97706;
+}
+
+.plato-finalizado-kds {
+    color: #198754;
+    background: #e8f5e9;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ALERTA DE RETRASO */
+
+.item-kds-retrasado {
+    background: #fff1f2;
+    border: 1px solid #dc3545;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.item-kds-retrasado .reloj-kds-nuevo {
+    color: #dc3545;
+}
+
+.aviso-retraso-kds {
+    font-size: 12px;
+    font-weight: 700;
+    color: #dc3545;
+    margin-bottom: 8px;
+}
+
+
+/* COLUMNAS SIN PEDIDOS */
+
+.columna-kds-vacia {
+    color: #94a3b8;
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.columna-kds-vacia i {
+    font-size: 30px;
+}
+
+.columna-kds-vacia p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .tablero-kds-tres {
+        gap: 10px;
+        grid-template-columns: repeat(3, minmax(220px, 1fr));
+        overflow-x: auto;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .tablero-kds-tres {
+        grid-template-columns: 1fr;
+    }
+
+    .columna-kds {
+        min-height: 250px;
+    }
+
+}
+
+
+/* ==========================================
+   INTERFAZ POS - EL RINCON CRIOLLO
+========================================== */
+
+#posPedidos {
+    color: #1e293b;
+}
+
+
+/* OCULTAR PLANO AL INGRESAR A UNA COMANDA */
+
+.salon-en-pos #planoMesas,
+.salon-en-pos #resumenMesas {
+    display: none;
+}
+
+.salon-en-pos > .d-flex {
+    display: none !important;
+}
+
+
+/* CABECERA POS */
+
+.pos-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.pos-cabecera h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.pos-cabecera p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* DISTRIBUCION EN DOS COLUMNAS */
+
+.pos-contenedor {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(300px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.pos-catalogo,
+.pos-pedido {
+    min-width: 0;
+}
+
+.pos-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(30, 41, 59, 0.04);
+}
+
+.pos-titulo-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pos-titulo-panel i {
+    font-size: 22px;
+    color: #c62828;
+}
+
+.pos-titulo-panel h5 {
+    margin: 0;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+
+/* CATALOGO DE PRODUCTOS */
+
+.pos-catalogo .catalogo-platos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pos-catalogo .tarjeta-plato {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.pos-catalogo .imagen-plato {
+    height: 115px;
+    background: linear-gradient(
+        135deg,
+        #f1f5f9,
+        #e2e8f0
+    );
+}
+
+.pos-catalogo .imagen-plato i {
+    font-size: 40px;
+    color: #94a3b8;
+}
+
+.pos-catalogo .informacion-plato {
+    padding: 14px;
+}
+
+.pos-catalogo .informacion-plato h5 {
+    font-size: 15px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.pos-catalogo .informacion-plato p {
+    font-size: 12px;
+}
+
+.pos-catalogo .precio-plato {
+    color: #c62828;
+    font-size: 21px;
+}
+
+.pos-catalogo .informacion-plato .btn-success {
+    background: #c62828;
+    border-color: #c62828;
+    font-size: 12px;
+}
+
+.pos-catalogo .informacion-plato .btn-success:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
+
+/* PEDIDO ACTUAL */
+
+.pos-pedido {
+    position: sticky;
+    top: 20px;
+}
+
+#listaPedidoPOS {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.pos-item-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.pos-item-pedido:last-child {
+    border-bottom: none;
+}
+
+.pos-item-informacion {
+    min-width: 0;
+    flex: 1;
+}
+
+.pos-item-informacion h6 {
+    font-size: 14px;
+    color: #1e293b;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.pos-item-pedido strong {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.pos-observacion {
+    color: #c62828;
+    font-size: 11px;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.pos-pedido-vacio {
+    text-align: center;
+    color: #94a3b8;
+    padding: 20px 5px;
+}
+
+.pos-pedido-vacio i {
+    font-size: 35px;
+}
+
+.pos-pedido-vacio p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* FORMULARIO DE PRODUCTOS */
+
+#formPlatoPOS label {
+    font-size: 13px;
+    color: #475569;
+}
+
+#formPlatoPOS .form-control {
+    min-height: 42px;
+    font-size: 14px;
+}
+
+#platoSeleccionadoPOS {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+#cantidadPOS {
+    font-weight: 700;
+}
+
+.pos-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.pos-subtotal strong {
+    color: #c62828;
+    font-size: 18px;
+}
+
+.btn-pos-primario {
+    background: #c62828;
+    border-color: #c62828;
+    color: white;
+    font-weight: 600;
+    padding: 11px;
+}
+
+.btn-pos-primario:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+    color: white;
+}
+
+.btn-pos-primario:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    border-color: #cbd5e1;
+}
+
+
+/* TOTAL DEL PEDIDO */
+
+.pos-total {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.pos-total span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pos-total strong {
+    color: #c62828;
+    font-size: 30px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+#btnEnviarPOS {
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* RESPONSIVE */
+
+@media (min-width: 1600px) {
+
+    .pos-catalogo .catalogo-platos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1150px) {
+
+    .pos-contenedor {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(280px, 1fr);
+        gap: 12px;
+    }
+
+    .pos-panel {
+        padding: 14px;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .pos-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-pedido {
+        position: static;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .pos-catalogo .catalogo-platos {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   EDICION Y ELIMINACION DE PRODUCTOS POS
+========================================== */
+
+.pos-linea-registrada {
+    padding: 5px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pos-linea-registrada:last-child {
+    border-bottom: none;
+}
+
+.pos-linea-registrada .pos-item-pedido {
+    border-bottom: none;
+}
+
+.pos-acciones-linea {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.pos-acciones-linea button {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    padding: 0;
+}
+
+.pos-editar-linea {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 14px;
+    margin: 8px 0 12px;
+}
+
+.pos-editar-linea h6 {
+    color: #1e293b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.pos-editar-linea label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.pos-editar-linea .form-control {
+    font-size: 13px;
+    min-height: 38px;
+    margin-top: 5px;
+}
+
+.pos-editar-linea textarea {
+    resize: vertical;
+}
+
+.pos-editar-linea button {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+
+/* ==========================================
+   CAJA Y COBROS - EL RINCON CRIOLLO
+========================================== */
+
+#moduloCaja {
+    color: #1e293b;
+}
+
+
+/* CABECERA */
+
+.cabecera-caja {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cabecera-caja h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.cabecera-caja p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* DISTRIBUCION PRINCIPAL */
+
+.caja-distribucion {
+    display: grid;
+    grid-template-columns:
+        minmax(280px, 1fr)
+        minmax(0, 1.4fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.caja-panel {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.04);
+}
+
+.caja-titulo-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.caja-titulo-panel i {
+    color: #c62828;
+    font-size: 23px;
+}
+
+.caja-titulo-panel h5 {
+    color: #1e293b;
+    margin: 0;
+    font-weight: 800;
+    flex: 1;
+}
+
+
+/* COMANDAS POR COBRAR */
+
+#listaComandasCaja {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.tarjeta-cobro {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+    margin-bottom: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tarjeta-cobro:hover {
+    border-color: #c62828;
+    background: #fffafa;
+}
+
+.tarjeta-cobro:disabled {
+    cursor: wait;
+}
+
+.cobro-seleccionado {
+    background: #fff1f2;
+    border: 2px solid #c62828;
+}
+
+.tarjeta-cobro h5 {
+    font-size: 17px;
+    color: #1e293b;
+    font-weight: 800;
+}
+
+.tarjeta-cobro p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.tarjeta-cobro small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.importe-comanda {
+    color: #c62828;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.estado-cobro {
+    color: #198754;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+
+/* TICKET */
+
+.ticket-cabecera {
+    padding: 15px 0 20px;
+    text-align: center;
+    border-bottom: 1px dashed #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.ticket-cabecera h5 {
+    color: #1e293b;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ticket-cabecera p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.ticket-cabecera small {
+    color: #475569;
+}
+
+.ticket-tabla th {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.ticket-tabla td {
+    font-size: 13px;
+    vertical-align: middle;
+    padding: 14px 8px;
+}
+
+
+/* TOTAL */
+
+.caja-total {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.caja-total span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.caja-total strong {
+    font-size: 30px;
+    font-weight: 800;
+    color: #c62828;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* METODOS DE PAGO */
+
+.metodos-pago {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.metodo-pago {
+    background: white;
+    border: 1px solid #dce3eb;
+    color: #475569;
+    border-radius: 8px;
+    padding: 14px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.metodo-pago i {
+    font-size: 23px;
+}
+
+.metodo-pago:hover {
+    border-color: #c62828;
+}
+
+.metodo-pago.activo {
+    background: #c62828;
+    border-color: #c62828;
+    color: white;
+}
+
+
+/* MONTOS RAPIDOS */
+
+.montos-rapidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.montos-rapidos button {
+    flex: 1;
+}
+
+#moduloCaja [hidden] {
+    display: none !important;
+}
+
+
+/* VUELTO */
+
+.caja-vuelto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #e8f5e9;
+    color: #198754;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.caja-vuelto span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.caja-vuelto strong {
+    font-size: 25px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+#btnConfirmarCobro {
+    padding: 14px;
+    font-weight: 700;
+}
+
+
+/* ESTADOS VACIOS */
+
+.caja-vacia {
+    text-align: center;
+    color: #94a3b8;
+    padding: 50px 15px;
+}
+
+.caja-vacia i {
+    font-size: 45px;
+}
+
+.caja-vacia p {
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .caja-distribucion {
+        grid-template-columns:
+            minmax(240px, 1fr)
+            minmax(0, 1.2fr);
+        gap: 12px;
+    }
+
+    .caja-panel {
+        padding: 15px;
+    }
+
+    .metodos-pago {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .caja-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+/* ==========================================
+   GESTION DE TURNOS Y ARQUEO DE CAJA
+========================================== */
+
+#moduloTurno {
+    color: #1e293b;
+}
+
+#moduloTurno [hidden] {
+    display: none !important;
+}
+
+
+/* INDICADORES PRINCIPALES */
+
+.indicadores-turno {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.indicador-turno {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.icono-indicador-turno {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 24px;
+}
+
+.indicador-turno small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.indicador-turno h4 {
+    margin: 5px 0 0;
+    color: #1e293b;
+    font-size: 21px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* COLORES DE INDICADORES */
+
+.indicador-azul {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.indicador-verde {
+    background: #dcfce7;
+    color: #198754;
+}
+
+.indicador-rojo {
+    background: #fee2e2;
+    color: #c62828;
+}
+
+.indicador-amarillo {
+    background: #fef3c7;
+    color: #b77900;
+}
+
+
+/* DISTRIBUCION DE PANELES */
+
+.turno-distribucion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* VENTAS POR METODO */
+
+.metodo-turno {
+    margin-bottom: 24px;
+}
+
+.metodo-turno strong {
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.barra-metodo-turno {
+    width: 100%;
+    height: 9px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin: 12px 0 7px;
+}
+
+.barra-metodo-turno > div {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.3s ease;
+}
+
+
+/* ARQUEO */
+
+.fila-arqueo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.fila-arqueo span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.fila-arqueo strong {
+    color: #1e293b;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.efectivo-esperado-turno {
+    padding: 20px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.efectivo-esperado-turno small {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.efectivo-esperado-turno h2 {
+    color: #1e293b;
+    font-weight: 800;
+    margin: 8px 0 0;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* RESULTADOS DEL ARQUEO */
+
+.resultado-arqueo {
+    padding: 20px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.resultado-arqueo small {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.resultado-arqueo h3 {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 6px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.resultado-arqueo p {
+    font-size: 13px;
+}
+
+.arqueo-cuadrado {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.arqueo-faltante {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.arqueo-sobrante {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+#btnCerrarTurno {
+    padding: 13px;
+    font-weight: 700;
+}
+
+
+/* HISTORIAL */
+
+#historialTurno td {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+#panelHistorialTurno th {
+    color: #475569;
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1450px) {
+
+    .indicadores-turno {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 950px) {
+
+    .turno-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .indicadores-turno {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   ADMINISTRACION DEL MENU
+========================================== */
+
+#moduloMenuAdmin {
+    color: #1e293b;
+}
+
+#moduloMenuAdmin [hidden] {
+    display: none !important;
+}
+
+
+/* INDICADORES */
+
+.menu-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* PESTANAS */
+
+.menu-pestanas {
+    display: flex;
+    gap: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.menu-pestana {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.menu-pestana.activa {
+    color: #c62828;
+    border-bottom-color: #c62828;
+}
+
+
+/* TABLA DE PRODUCTOS */
+
+.tabla-menu-admin {
+    min-width: 800px;
+}
+
+.tabla-menu-admin thead th {
+    color: #64748b;
+    background: #f8fafc;
+    font-size: 12px;
+    padding: 14px 10px;
+    white-space: nowrap;
+}
+
+.tabla-menu-admin tbody td {
+    font-size: 13px;
+    padding: 15px 10px;
+    vertical-align: middle;
+}
+
+.producto-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.producto-menu strong {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.producto-menu small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+
+/* FOTOGRAFIAS */
+
+.foto-menu {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.foto-menu i {
+    font-size: 25px;
+    color: #94a3b8;
+}
+
+.foto-menu img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ACCIONES */
+
+.acciones-menu-admin {
+    display: flex;
+    gap: 7px;
+}
+
+.acciones-menu-admin button {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+}
+
+
+/* VENTANA MODAL */
+
+.modal-menu-admin {
+    width: min(600px, 94vw);
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.25);
+}
+
+.modal-menu-admin::backdrop {
+    background: rgba(15, 23, 42, 0.60);
+}
+
+.modal-menu-cabecera {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-menu-cabecera h5 {
+    font-weight: 800;
+    margin: 0;
+}
+
+.modal-menu-cuerpo {
+    padding: 24px;
+}
+
+.modal-menu-cuerpo .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.modal-menu-pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+#errorModalMenu:not(:empty) {
+    padding: 15px 24px 0;
+}
+
+
+/* VISTA PREVIA DE IMAGEN */
+
+.vista-previa-menu {
+    height: 180px;
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.vista-previa-menu i {
+    color: #94a3b8;
+    font-size: 45px;
+}
+
+.vista-previa-menu img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* FOTOGRAFIAS DEL CATALOGO POS */
+
+.imagen-plato {
+    position: relative;
+    overflow: hidden;
+}
+
+.imagen-plato img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1350px) {
+
+    .menu-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .menu-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-menu-cuerpo {
+        padding: 16px;
+    }
+
+}
+
+
+
+/* ==========================================
+   ADMINISTRACION DE INVENTARIO
+========================================== */
+
+#moduloInventario {
+    color: #1e293b;
+}
+
+#moduloInventario [hidden] {
+    display: none !important;
+}
+
+
+/* TABLA DE INVENTARIO */
+
+.tabla-inventario {
+    min-width: 1050px;
+}
+
+.tabla-inventario thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 15px 10px;
+    white-space: nowrap;
+}
+
+.tabla-inventario tbody td {
+    padding: 15px 10px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tabla-inventario tbody tr:hover {
+    background: #f8fafc;
+}
+
+.tabla-inventario .badge {
+    padding: 7px 10px;
+    font-weight: 600;
+}
+
+
+/* RESUMEN DE AJUSTE DE STOCK */
+
+.stock-ajuste-resumen {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.stock-ajuste-resumen small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.stock-ajuste-resumen h2,
+.stock-ajuste-resumen h3 {
+    color: #1e293b;
+    font-weight: 800;
+    margin: 8px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#stockResultanteInventario {
+    color: #198754;
+}
+
+#errorModalInventario:not(:empty) {
+    padding: 15px 24px 0;
+}
+
+#alertasInventario .alert {
+    border-radius: 10px;
+}
+
+#btnNuevoInventario {
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   GESTION DE RECETAS
+========================================== */
+
+#moduloRecetas {
+    color: #1e293b;
+}
+
+.recetas-distribucion {
+    display: grid;
+    grid-template-columns:
+        minmax(260px, 1fr)
+        minmax(0, 1.7fr);
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* LISTADO DE PLATOS */
+
+#listaPlatosRecetas {
+    max-height: 650px;
+    overflow-y: auto;
+}
+
+.tarjeta-receta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+.tarjeta-receta:hover {
+    border-color: #c62828;
+    background: #fffafa;
+}
+
+.receta-seleccionada {
+    border: 2px solid #c62828;
+    background: #fff1f2;
+}
+
+.receta-foto {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    min-width: 55px;
+    height: 55px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.receta-foto i {
+    color: #94a3b8;
+    font-size: 24px;
+}
+
+.receta-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.receta-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.receta-info strong {
+    color: #1e293b;
+    font-size: 14px;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.receta-info small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.tarjeta-receta .badge {
+    font-size: 10px;
+}
+
+
+/* TABLA DE INGREDIENTES */
+
+.tabla-receta {
+    min-width: 460px;
+}
+
+.tabla-receta th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+    padding: 12px 8px;
+}
+
+.tabla-receta td {
+    font-size: 13px;
+    padding: 14px 8px;
+}
+
+.cantidad-ingrediente {
+    min-width: 90px;
+    max-width: 125px;
+}
+
+.costo-ingrediente {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+
+/* RESUMEN DE COSTOS */
+
+.resumen-costos-receta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.resumen-costos-receta > div {
+    padding: 18px;
+    border-radius: 10px;
+    background: #f1f5f9;
+}
+
+.resumen-costos-receta small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.resumen-costos-receta strong {
+    color: #1e293b;
+    font-size: 23px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+#costoReceta {
+    color: #c62828;
+}
+
+#utilidadReceta,
+#margenReceta {
+    color: #198754;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .recetas-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+    #listaPlatosRecetas {
+        max-height: 350px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .resumen-costos-receta {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   DASHBOARD ADMINISTRATIVO
+========================================== */
+
+#moduloDashboard {
+    color: #1e293b;
+}
+
+
+/* INDICADORES */
+
+.dashboard-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* DISTRIBUCION PRINCIPAL */
+
+.dashboard-distribucion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.dashboard-distribucion .caja-panel {
+    min-width: 0;
+    height: 100%;
+}
+
+
+/* GRAFICAS */
+
+.dashboard-grafico {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+}
+
+.dashboard-grafico canvas {
+    max-width: 100%;
+}
+
+
+/* TOTAL DE VENTAS */
+
+.dashboard-total {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.dashboard-total small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.dashboard-total strong {
+    display: block;
+    color: #198754;
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+
+/* ESTADOS OPERATIVOS */
+
+.dashboard-estados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dashboard-estado {
+    padding: 18px;
+    border-left: 4px solid;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.dashboard-estado small {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.dashboard-estado strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 5px;
+    font-weight: 800;
+}
+
+
+/* RESUMENES */
+
+.dashboard-fila-resumen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.dashboard-fila-resumen span {
+    color: #475569;
+}
+
+.dashboard-fila-resumen strong {
+    white-space: nowrap;
+    color: #1e293b;
+}
+
+
+/* ALERTAS DE INVENTARIO */
+
+#alertasDashboard {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.dashboard-alerta-insumo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-alerta-insumo > i {
+    font-size: 23px;
+}
+
+.dashboard-alerta-insumo strong {
+    font-size: 13px;
+    display: block;
+}
+
+.dashboard-alerta-insumo small {
+    color: #64748b;
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.dashboard-alerta-insumo .badge {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+
+/* OPERACIONES RECIENTES */
+
+.tabla-dashboard {
+    min-width: 500px;
+}
+
+.tabla-dashboard th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    padding: 14px;
+}
+
+.tabla-dashboard td {
+    font-size: 13px;
+    padding: 14px;
+    vertical-align: middle;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1400px) {
+
+    .dashboard-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .dashboard-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .dashboard-indicadores,
+    .dashboard-estados {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ==========================================
+   REPORTES ESTADISTICOS
+========================================== */
+
+#moduloReportes {
+    color: #1e293b;
+}
+
+#moduloReportes [hidden] {
+    display: none !important;
+}
+
+.reportes-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.reportes-pestanas .menu-pestana {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#filtrosReportes {
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+#selectTurnoReporte {
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.grafico-reportes {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+#tituloGraficoReporte,
+#tituloTablaReporte {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+#tablaReportes table {
+    min-width: 650px;
+}
+
+#tablaReportes td {
+    white-space: nowrap;
+}
+
+#descripcionReporte {
+    line-height: 1.8;
+}
+
+#btnExportarReporte {
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+    .grafico-reportes {
+        height: 270px;
+    }
+
+    .reportes-pestanas .menu-pestana {
+        flex: 1 1 45%;
+    }
+
+}
+
+
+/* ==========================================
+   ADMINISTRACION DE USUARIOS
+========================================== */
+
+#moduloUsuarios {
+    color: #1e293b;
+}
+
+
+/* TABLA DE USUARIOS */
+
+.tabla-usuarios {
+    min-width: 800px;
+}
+
+.tabla-usuarios th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 15px 10px;
+}
+
+.tabla-usuarios td {
+    font-size: 13px;
+    padding: 16px 10px;
+    vertical-align: middle;
+}
+
+.tabla-usuarios tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* IDENTIDAD DEL USUARIO */
+
+.usuario-identidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.usuario-avatar {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #c62828;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.usuario-identidad strong {
+    display: block;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.usuario-identidad small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+
+/* COLORES DE LOS ROLES */
+
+.usuario-rol {
+    display: inline-block;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.rol-admin {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.rol-mozo {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.rol-cocinero {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.rol-cajero {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rol-desconocido {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+
+/* FORMULARIO */
+
+#modalUsuario {
+    width: min(650px, 95vw);
+}
+
+#errorModalUsuario:not(:empty) {
+    padding: 15px 24px 0;
+}
+
+#modalUsuario .form-label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+#btnNuevoUsuario {
+    font-weight: 600;
+}
+
+.tabla-usuarios button:disabled {
+    opacity: 0.35;
+}
+
+
+/* ==========================================
+   ADMINISTRACION DE MESAS Y ZONAS
+========================================== */
+
+#moduloMesasAdmin {
+    color: #1e293b;
+}
+
+#moduloMesasAdmin [hidden] {
+    display: none !important;
+}
+
+
+/* DISTRIBUCION DE MESAS */
+
+.mesas-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(170px, 1fr)
+    );
+    gap: 18px;
+}
+
+.mesa-admin-tarjeta {
+    padding: 20px 14px;
+    border: 1px solid;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.mesa-admin-tarjeta:hover {
+    transform: translateY(-3px);
+}
+
+.mesa-admin-tarjeta h5 {
+    color: #1e293b;
+    font-weight: 800;
+    margin: 10px 0 5px;
+}
+
+.mesa-admin-tarjeta small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.mesa-admin-icono {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.mesa-admin-capacidad {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #475569;
+}
+
+.mesa-admin-estado {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ESTADOS DE LAS MESAS */
+
+.mesa-admin-libre {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #198754;
+}
+
+.mesa-admin-ocupada {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #c62828;
+}
+
+.mesa-admin-reservada {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #b45309;
+}
+
+.mesa-admin-limpieza {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #64748b;
+}
+
+
+/* FORMULARIOS */
+
+#modalMesasAdmin {
+    width: min(500px, 95vw);
+}
+
+#errorModalMesasAdmin:not(:empty) {
+    padding: 15px 24px 0;
+}
+
+#modalMesasAdmin .form-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#btnNuevaMesaAdmin {
+    font-weight: 600;
+}
+
+.mesa-admin-tarjeta button:disabled {
+    opacity: 0.5;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+
+    .mesas-admin-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+        gap: 10px;
+    }
+
+    .mesa-admin-tarjeta {
+        padding: 15px 10px;
+    }
+
+}
+
+
+

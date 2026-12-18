@@ -1,0 +1,1618 @@
+openapi: 3.0.3
+info:
+  title: Sistema Restaurante - API REST
+  version: 1.0.0
+  description: API REST distribuida para la gestion integral del restaurante El Rincon
+    Criollo. Incluye los servicios de Salon y Pedidos, Cocina KDS y Caja e Inventario.
+    Utiliza autenticacion JWT, SQL Server, Django Channels y Redis.
+paths:
+  /api/admin/categorias/:
+    get:
+      operationId: admin_categorias_list
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoriaAdmin'
+          description: ''
+    post:
+      operationId: admin_categorias_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoriaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoriaAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaAdmin'
+          description: ''
+  /api/admin/categorias/{id}/:
+    get:
+      operationId: admin_categorias_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaAdmin'
+          description: ''
+    put:
+      operationId: admin_categorias_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoriaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoriaAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaAdmin'
+          description: ''
+    patch:
+      operationId: admin_categorias_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaAdminRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaAdmin'
+          description: ''
+  /api/admin/dashboard/:
+    get:
+      operationId: admin_dashboard_retrieve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/admin/historial-turnos/:
+    get:
+      operationId: admin_historial_turnos_retrieve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/admin/insumos/:
+    get:
+      operationId: admin_insumos_list
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InsumoAdmin'
+          description: ''
+    post:
+      operationId: admin_insumos_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsumoAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InsumoAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InsumoAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsumoAdmin'
+          description: ''
+  /api/admin/insumos/{id}/:
+    get:
+      operationId: admin_insumos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsumoAdmin'
+          description: ''
+    put:
+      operationId: admin_insumos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InsumoAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InsumoAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InsumoAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsumoAdmin'
+          description: ''
+    patch:
+      operationId: admin_insumos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedInsumoAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedInsumoAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedInsumoAdminRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsumoAdmin'
+          description: ''
+  /api/admin/insumos/{id}/ajustar-stock/:
+    post:
+      operationId: admin_insumos_ajustar_stock_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/admin/mesas/:
+    get:
+      operationId: admin_mesas_list
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MesaAdmin'
+          description: ''
+    post:
+      operationId: admin_mesas_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MesaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MesaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MesaAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MesaAdmin'
+          description: ''
+  /api/admin/mesas/{id}/:
+    get:
+      operationId: admin_mesas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MesaAdmin'
+          description: ''
+    patch:
+      operationId: admin_mesas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMesaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMesaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMesaAdminRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MesaAdmin'
+          description: ''
+  /api/admin/platos/:
+    get:
+      operationId: admin_platos_list
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlatoAdmin'
+          description: ''
+    post:
+      operationId: admin_platos_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlatoAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PlatoAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PlatoAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatoAdmin'
+          description: ''
+  /api/admin/platos/{id}/:
+    get:
+      operationId: admin_platos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatoAdmin'
+          description: ''
+    put:
+      operationId: admin_platos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlatoAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PlatoAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PlatoAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatoAdmin'
+          description: ''
+    patch:
+      operationId: admin_platos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPlatoAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPlatoAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPlatoAdminRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatoAdmin'
+          description: ''
+  /api/admin/platos/{plato_id}/receta/:
+    get:
+      operationId: admin_platos_receta_retrieve
+      parameters:
+      - in: path
+        name: plato_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: admin_platos_receta_update
+      parameters:
+      - in: path
+        name: plato_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/admin/unidades/:
+    get:
+      operationId: admin_unidades_list
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UnidadAdmin'
+          description: ''
+    post:
+      operationId: admin_unidades_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnidadAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UnidadAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UnidadAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnidadAdmin'
+          description: ''
+  /api/admin/unidades/{id}/:
+    get:
+      operationId: admin_unidades_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnidadAdmin'
+          description: ''
+    put:
+      operationId: admin_unidades_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnidadAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UnidadAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UnidadAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnidadAdmin'
+          description: ''
+    patch:
+      operationId: admin_unidades_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUnidadAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUnidadAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUnidadAdminRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnidadAdmin'
+          description: ''
+  /api/admin/usuarios/:
+    get:
+      operationId: admin_usuarios_retrieve
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_usuarios_create
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/admin/usuarios/{id}/:
+    patch:
+      operationId: admin_usuarios_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/admin/zonas/:
+    get:
+      operationId: admin_zonas_list
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ZonaAdmin'
+          description: ''
+    post:
+      operationId: admin_zonas_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZonaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ZonaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ZonaAdminRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonaAdmin'
+          description: ''
+  /api/admin/zonas/{id}/:
+    get:
+      operationId: admin_zonas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonaAdmin'
+          description: ''
+    patch:
+      operationId: admin_zonas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedZonaAdminRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedZonaAdminRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedZonaAdminRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonaAdmin'
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/caja/abrir/:
+    post:
+      operationId: caja_abrir_create
+      tags:
+      - caja
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/caja/cerrar/:
+    post:
+      operationId: caja_cerrar_create
+      tags:
+      - caja
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/caja/resumen-turno/:
+    get:
+      operationId: caja_resumen_turno_retrieve
+      tags:
+      - caja
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/caja/tablero/:
+    get:
+      operationId: caja_tablero_retrieve
+      tags:
+      - caja
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/catalogo-pedidos/:
+    get:
+      operationId: catalogo_pedidos_retrieve
+      tags:
+      - catalogo-pedidos
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/cocina/pendientes/:
+    get:
+      operationId: cocina_pendientes_retrieve
+      tags:
+      - cocina
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/cocina/tablero/:
+    get:
+      operationId: cocina_tablero_retrieve
+      tags:
+      - cocina
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/comandas/:
+    post:
+      operationId: comandas_create
+      tags:
+      - comandas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/comandas/{comanda_id}/lineas/{linea_id}/:
+    patch:
+      operationId: comandas_lineas_partial_update
+      parameters:
+      - in: path
+        name: comanda_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: linea_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - comandas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: comandas_lineas_destroy
+      parameters:
+      - in: path
+        name: comanda_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: linea_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - comandas
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/comandas/{comanda_id}/pagar/:
+    post:
+      operationId: comandas_pagar_create
+      parameters:
+      - in: path
+        name: comanda_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - comandas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/comandas/{comanda_id}/platos/:
+    post:
+      operationId: comandas_platos_create
+      parameters:
+      - in: path
+        name: comanda_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - comandas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/comandas/por-cobrar/:
+    get:
+      operationId: comandas_por_cobrar_retrieve
+      tags:
+      - comandas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/insumos/:
+    get:
+      operationId: insumos_retrieve
+      tags:
+      - insumos
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/lineas/{linea_id}/enviar-cocina/:
+    post:
+      operationId: lineas_enviar_cocina_create
+      parameters:
+      - in: path
+        name: linea_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - lineas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/lineas/{linea_id}/estado/:
+    patch:
+      operationId: lineas_estado_partial_update
+      parameters:
+      - in: path
+        name: linea_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - lineas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/menu/:
+    get:
+      operationId: menu_retrieve
+      tags:
+      - menu
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/mesas/{mesa_id}/comanda-activa/:
+    get:
+      operationId: mesas_comanda_activa_retrieve
+      parameters:
+      - in: path
+        name: mesa_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - mesas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/mesas/estado-actual/:
+    get:
+      operationId: mesas_estado_actual_retrieve
+      tags:
+      - mesas
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/mi-perfil/:
+    get:
+      operationId: mi_perfil_retrieve
+      tags:
+      - mi-perfil
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/reportes/comparativa-turnos/:
+    get:
+      operationId: reportes_comparativa_turnos_retrieve
+      tags:
+      - reportes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/reportes/ranking-platos/:
+    get:
+      operationId: reportes_ranking_platos_retrieve
+      tags:
+      - reportes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/reportes/tiempos-preparacion/:
+    get:
+      operationId: reportes_tiempos_preparacion_retrieve
+      tags:
+      - reportes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/reportes/ventas-turno/:
+    get:
+      operationId: reportes_ventas_turno_retrieve
+      tags:
+      - reportes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    CategoriaAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+        es_bebida:
+          type: boolean
+        orden_display:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        activo:
+          type: boolean
+      required:
+      - id
+      - nombre
+      - orden_display
+    CategoriaAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        es_bebida:
+          type: boolean
+        orden_display:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        activo:
+          type: boolean
+      required:
+      - nombre
+      - orden_display
+    EstadoEnum:
+      enum:
+      - LIBRE
+      - OCUPADA
+      - RESERVADA
+      - LIMPIEZA
+      type: string
+      description: |-
+        * `LIBRE` - Libre
+        * `OCUPADA` - Ocupada
+        * `RESERVADA` - Reservada
+        * `LIMPIEZA` - Limpieza
+    InsumoAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+        unidad:
+          type: integer
+        unidad_nombre:
+          type: string
+          readOnly: true
+        abreviatura:
+          type: string
+          readOnly: true
+        stock_actual:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,3})?$
+        stock_minimo:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,3})?$
+        costo_unitario:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        stock_comprometido:
+          type: string
+          readOnly: true
+        stock_disponible:
+          type: string
+          readOnly: true
+        estado_stock:
+          type: string
+          readOnly: true
+      required:
+      - abreviatura
+      - costo_unitario
+      - estado_stock
+      - id
+      - nombre
+      - stock_comprometido
+      - stock_disponible
+      - stock_minimo
+      - unidad
+      - unidad_nombre
+    InsumoAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        unidad:
+          type: integer
+        stock_actual:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,3})?$
+        stock_minimo:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,3})?$
+        costo_unitario:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - costo_unitario
+      - nombre
+      - stock_minimo
+      - unidad
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - username
+    MesaAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        numero:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        capacidad:
+          type: integer
+          maximum: 100
+          minimum: 1
+        zona:
+          type: integer
+        zona_nombre:
+          type: string
+          readOnly: true
+        estado:
+          $ref: '#/components/schemas/EstadoEnum'
+        tiene_comanda_activa:
+          type: string
+          readOnly: true
+        tiene_historial:
+          type: string
+          readOnly: true
+      required:
+      - capacidad
+      - id
+      - numero
+      - tiene_comanda_activa
+      - tiene_historial
+      - zona
+      - zona_nombre
+    MesaAdminRequest:
+      type: object
+      properties:
+        numero:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        capacidad:
+          type: integer
+          maximum: 100
+          minimum: 1
+        zona:
+          type: integer
+        estado:
+          $ref: '#/components/schemas/EstadoEnum'
+      required:
+      - capacidad
+      - numero
+      - zona
+    PatchedCategoriaAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        es_bebida:
+          type: boolean
+        orden_display:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        activo:
+          type: boolean
+    PatchedInsumoAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        unidad:
+          type: integer
+        stock_actual:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,3})?$
+        stock_minimo:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,3})?$
+        costo_unitario:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+    PatchedMesaAdminRequest:
+      type: object
+      properties:
+        numero:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        capacidad:
+          type: integer
+          maximum: 100
+          minimum: 1
+        zona:
+          type: integer
+        estado:
+          $ref: '#/components/schemas/EstadoEnum'
+    PatchedPlatoAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        descripcion:
+          type: string
+          nullable: true
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        categoria:
+          type: integer
+        tiempo_preparacion_min:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        disponible:
+          type: boolean
+          default: false
+        imagen:
+          type: string
+          format: binary
+          nullable: true
+        imagen_url:
+          nullable: true
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 2048
+          - type: string
+            maxLength: 0
+    PatchedUnidadAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 50
+        abreviatura:
+          type: string
+          minLength: 1
+          maxLength: 10
+        es_base:
+          type: boolean
+    PatchedZonaAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 50
+        descripcion:
+          type: string
+          nullable: true
+    PlatoAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+        descripcion:
+          type: string
+          nullable: true
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        categoria:
+          type: integer
+        categoria_nombre:
+          type: string
+          readOnly: true
+        tiempo_preparacion_min:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        disponible:
+          type: boolean
+          default: false
+        imagen:
+          type: string
+          format: uri
+          nullable: true
+        imagen_url:
+          nullable: true
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 2048
+          - type: string
+            maxLength: 0
+        tiene_receta:
+          type: string
+          readOnly: true
+      required:
+      - categoria
+      - categoria_nombre
+      - id
+      - nombre
+      - precio
+      - tiempo_preparacion_min
+      - tiene_receta
+    PlatoAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+        descripcion:
+          type: string
+          nullable: true
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        categoria:
+          type: integer
+        tiempo_preparacion_min:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        disponible:
+          type: boolean
+          default: false
+        imagen:
+          type: string
+          format: binary
+          nullable: true
+        imagen_url:
+          nullable: true
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 2048
+          - type: string
+            maxLength: 0
+      required:
+      - categoria
+      - nombre
+      - precio
+      - tiempo_preparacion_min
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+      required:
+      - access
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - refresh
+    UnidadAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 50
+        abreviatura:
+          type: string
+          maxLength: 10
+        es_base:
+          type: boolean
+      required:
+      - abreviatura
+      - id
+      - nombre
+    UnidadAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 50
+        abreviatura:
+          type: string
+          minLength: 1
+          maxLength: 10
+        es_base:
+          type: boolean
+      required:
+      - abreviatura
+      - nombre
+    ZonaAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 50
+        descripcion:
+          type: string
+          nullable: true
+        total_mesas:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - nombre
+      - total_mesas
+    ZonaAdminRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 50
+        descripcion:
+          type: string
+          nullable: true
+      required:
+      - nombre
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auth/me/
+description: ""
+url: http://127.0.0.1:8000/api/auth/me/
+method: GET
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0h9u}}"
+order: 2000

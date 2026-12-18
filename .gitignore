@@ -1,0 +1,34 @@
+# Credenciales y configuración privada
+.env
+.env.*
+!.env.example
+
+# Scripts locales de creación de usuarios
+crear_cajero.py
+crear_cocinero.py
+
+# Configuración local de Postman
+.postman/
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Django
+media/
+staticfiles/
+db.sqlite3
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Respaldos SQL Server
+*.bak
+*.mdf
+*.ldf

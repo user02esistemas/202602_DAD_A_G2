@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/auth/login/
+description: ""
+url: http://127.0.0.1:8000/api/auth/login/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"admin\",\r
+
+    \    \"password\": \"GoHCe!$2yoxPF&8EiCRH\"\r
+
+    }"
+auth:
+  type: noauth
+order: 1000

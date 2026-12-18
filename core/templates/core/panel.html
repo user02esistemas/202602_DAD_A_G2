@@ -1,0 +1,274 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Panel | El Rincón Criollo</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{% static 'core/img/logo.svg' %}">
+
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- ESTILOS DEL SISTEMA -->
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/estilos.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/tema.css' %}">
+
+</head>
+
+<body class="rc-panel">
+
+    <!-- VALIDACION DE SESION -->
+
+    <div id="cargando" class="rc-cargando">
+
+        <img src="{% static 'core/img/logo.svg' %}"
+             alt="El Rincón Criollo">
+
+        <div class="spinner-border text-danger"
+             role="status">
+
+            <span class="visually-hidden">Cargando...</span>
+
+        </div>
+
+        <h5>El Rincón Criollo</h5>
+
+        <p>Verificando sesión...</p>
+
+    </div>
+
+
+    <!-- APLICACION PRINCIPAL -->
+
+    <div id="sistemaPanel" class="rc-layout d-none">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="rc-sidebar"
+               id="sidebarRestaurante">
+
+            <div class="rc-sidebar-marca">
+
+                <img src="{% static 'core/img/logo.svg' %}"
+                     alt="Logotipo">
+
+                <div class="rc-marca-texto">
+
+                    <strong>El Rincón Criollo</strong>
+
+                    <small>Gestión Gastronómica</small>
+
+                </div>
+
+                <button type="button"
+                        id="btnMenuMovil"
+                        class="rc-menu-movil"
+                        aria-controls="menuLateral perfilSidebar"
+                        aria-expanded="false"
+                        aria-label="Abrir menú">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+            </div>
+
+            <div class="rc-sidebar-etiqueta">
+
+                MENÚ PRINCIPAL
+
+            </div>
+
+            <!-- GENERADO POR PANEL.JS -->
+
+            <nav id="menuLateral"
+                 class="rc-sidebar-menu"></nav>
+
+
+            <!-- PERFIL DEL USUARIO -->
+
+            <div class="rc-sidebar-footer"
+                 id="perfilSidebar">
+
+                <div class="rc-sidebar-usuario">
+
+                    <div class="rc-avatar">
+
+                        <i class="bi bi-person-fill"></i>
+
+                    </div>
+
+                    <div class="rc-usuario-datos">
+
+                        <strong id="nombreSidebar"></strong>
+
+                        <small id="rolSidebar"></small>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        id="btnSalir"
+                        class="rc-btn-salir">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- AREA PRINCIPAL -->
+
+        <div class="rc-main">
+
+
+            <!-- ENCABEZADO -->
+
+            <header class="rc-topbar">
+
+                <div class="rc-topbar-titulo">
+
+                    <small>Sistema de gestión</small>
+
+                    <h1 id="tituloPanel"></h1>
+
+                </div>
+
+                <div class="rc-topbar-derecha">
+
+                    <div class="realtime-indicador">
+
+                        <span class="realtime-punto"></span>
+
+                        <span id="estadoTiempoReal">
+                            Conectando...
+                        </span>
+
+                    </div>
+
+                    <div class="rc-reloj">
+
+                        <i class="bi bi-clock"></i>
+
+                        <span id="relojSuperior">
+                            --:--:--
+                        </span>
+
+                    </div>
+
+                    <div class="rc-topbar-perfil">
+
+                        <div class="rc-topbar-avatar">
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <small>Sesión activa</small>
+
+                            <strong id="rolSuperior"></strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO DE CADA MODULO -->
+
+            <main class="rc-contenido">
+
+                <div class="rc-bienvenida">
+
+                    <h2 id="bienvenida"></h2>
+
+                    <p id="descripcionPanel"></p>
+
+                </div>
+
+                <!-- TARJETAS DE ACCESO RAPIDO -->
+
+                <div id="tarjetasModulos"
+                     class="row g-3"></div>
+
+                <!-- CONTENIDO DINAMICO -->
+
+                <div id="contenidoModulo"></div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- CHART.JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- MODULOS DEL RESTAURANTE -->
+
+    <script src="{% static 'core/js/salon.js' %}"></script>
+
+    <script src="{% static 'core/js/pedidos.js' %}"></script>
+
+    <script src="{% static 'core/js/cocina.js' %}"></script>
+
+    <script src="{% static 'core/js/caja.js' %}"></script>
+
+    <script src="{% static 'core/js/turno.js' %}"></script>
+
+    <script src="{% static 'core/js/menu.js' %}"></script>
+
+    <script src="{% static 'core/js/inventario.js' %}"></script>
+
+    <script src="{% static 'core/js/recetas.js' %}"></script>
+
+    <script src="{% static 'core/js/dashboard.js' %}"></script>
+
+    <script src="{% static 'core/js/reportes.js' %}"></script>
+
+    <script src="{% static 'core/js/usuarios.js' %}"></script>
+
+    <script src="{% static 'core/js/mesas_admin.js' %}"></script>
+
+    <script src="{% static 'core/js/interfaz.js' %}"></script>
+
+    <script src="{% static 'core/js/realtime.js' %}"></script>
+
+    <script src="{% static 'core/js/panel.js' %}"></script>
+
+</body>
+
+</html>

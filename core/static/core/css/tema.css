@@ -1,0 +1,851 @@
+
+/* ==========================================
+   EL RINCON CRIOLLO
+   IDENTIDAD VISUAL GENERAL
+========================================== */
+
+:root {
+    --rc-primary: #c62828;
+    --rc-primary-dark: #991b1b;
+    --rc-primary-light: #fdecec;
+
+    --rc-sidebar: #1e293b;
+    --rc-background: #f5f6f8;
+    --rc-surface: #ffffff;
+
+    --rc-text: #1e293b;
+    --rc-muted: #64748b;
+    --rc-border: #e2e8f0;
+
+    --rc-success: #198754;
+    --rc-warning: #f59e0b;
+
+    --rc-sidebar-width: 260px;
+    --rc-topbar-height: 76px;
+
+    --rc-radius: 12px;
+
+    --rc-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* ==========================================
+   ESTILOS GENERALES
+========================================== */
+
+body.rc-login,
+body.rc-panel {
+    margin: 0;
+    display: block;
+    min-height: 100vh;
+
+    background: var(--rc-background);
+
+    color: var(--rc-text);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 14px;
+}
+
+body.rc-panel .form-control,
+body.rc-panel .form-select,
+body.rc-login .form-control {
+    border-color: var(--rc-border);
+    border-radius: 8px;
+}
+
+body.rc-panel .form-control:focus,
+body.rc-panel .form-select:focus,
+body.rc-login .form-control:focus {
+    border-color: var(--rc-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(198, 40, 40, 0.10);
+}
+
+
+/* ==========================================
+   BOTONES PRINCIPALES
+========================================== */
+
+.rc-btn-primary,
+.rc-panel .btn-pos-primario {
+    background-color: var(--rc-primary);
+    border: 1px solid var(--rc-primary);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.rc-btn-primary:hover,
+.rc-panel .btn-pos-primario:hover {
+    background-color: var(--rc-primary-dark);
+    border-color: var(--rc-primary-dark);
+    color: #fff;
+}
+
+.rc-btn-primary:disabled,
+.rc-panel .btn-pos-primario:disabled {
+    background-color: var(--rc-primary);
+    color: #fff;
+    opacity: 0.55;
+}
+
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+.rc-login-contenedor {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 18px;
+}
+
+.rc-login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px;
+
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 18px;
+
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.rc-login-marca {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.rc-login-logo {
+    width: 78px;
+    height: 78px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 6px 16px rgba(198, 40, 40, 0.25);
+}
+
+.rc-login-marca h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.rc-login-marca p {
+    font-size: 12px;
+    color: var(--rc-muted);
+}
+
+.rc-login-titulo {
+    border-top: 1px solid var(--rc-border);
+    padding-top: 24px;
+    margin-bottom: 24px;
+}
+
+.rc-login-titulo h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rc-login-titulo p {
+    font-size: 13px;
+    color: var(--rc-muted);
+    margin-bottom: 0;
+}
+
+.rc-login .form-label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.rc-login .form-control {
+    min-height: 46px;
+    font-size: 14px;
+}
+
+.rc-login .input-group-text {
+    color: var(--rc-muted);
+    background: #f8fafc;
+    border-color: var(--rc-border);
+}
+
+.rc-password-toggle {
+    border: 1px solid var(--rc-border);
+    background: #f8fafc;
+    color: var(--rc-muted);
+}
+
+.rc-password-toggle:hover {
+    background: var(--rc-primary-light);
+    color: var(--rc-primary);
+}
+
+.rc-login #btnLogin {
+    min-height: 46px;
+    font-size: 15px;
+}
+
+.rc-login #mensaje:empty {
+    display: none;
+}
+
+.rc-login-seguridad {
+    text-align: center;
+    color: var(--rc-muted);
+    font-size: 11px;
+    margin-top: 24px;
+}
+
+.rc-login-seguridad i {
+    margin-right: 4px;
+    color: var(--rc-success);
+}
+
+.rc-login-footer {
+    text-align: center;
+    color: var(--rc-muted);
+    margin-top: 24px;
+}
+
+.rc-login-footer p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rc-login-footer small {
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   PANTALLA DE CARGA
+========================================== */
+
+.rc-cargando {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.rc-cargando img {
+    width: 70px;
+    height: 70px;
+}
+
+.rc-cargando h5 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.rc-cargando p {
+    color: var(--rc-muted);
+}
+
+
+/* ==========================================
+   ESTRUCTURA DEL PANEL
+========================================== */
+
+.rc-layout {
+    display: grid;
+
+    grid-template-columns:
+        var(--rc-sidebar-width)
+        minmax(0, 1fr);
+
+    min-height: 100vh;
+}
+
+.rc-main {
+    min-width: 0;
+    width: 100%;
+}
+
+.rc-contenido {
+    width: 100%;
+    padding: 26px;
+}
+
+.rc-contenido #contenidoModulo {
+    min-width: 0;
+    width: 100%;
+}
+
+.rc-bienvenida {
+    margin-bottom: 25px;
+}
+
+.rc-bienvenida h2 {
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--rc-text);
+    margin: 0 0 6px;
+}
+
+.rc-bienvenida p {
+    color: var(--rc-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.rc-sidebar {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--rc-sidebar);
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px 14px;
+
+    overflow-y: auto;
+}
+
+.rc-sidebar-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 5px 4px 24px;
+
+    border-bottom: 1px solid #334155;
+}
+
+.rc-sidebar-marca img {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+}
+
+.rc-marca-texto {
+    min-width: 0;
+}
+
+.rc-marca-texto strong {
+    display: block;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.rc-marca-texto small {
+    display: block;
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.rc-sidebar-etiqueta {
+    padding: 25px 12px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+.rc-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rc-sidebar .menu-opcion {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    text-align: left;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    padding: 13px 14px;
+
+    transition:
+        background 0.18s,
+        color 0.18s;
+}
+
+.rc-sidebar .menu-opcion i {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+    color: inherit;
+}
+
+.rc-sidebar .menu-opcion:hover {
+    background: #334155;
+    color: #fff;
+}
+
+.rc-sidebar .menu-opcion.activa {
+    background: var(--rc-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.rc-sidebar .menu-opcion:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   PERFIL DEL SIDEBAR
+========================================== */
+
+.rc-sidebar-footer {
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.rc-sidebar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 18px 4px;
+
+    border-top: 1px solid #334155;
+}
+
+.rc-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 50%;
+
+    background: #475569;
+    color: #fff;
+    font-size: 18px;
+}
+
+.rc-usuario-datos {
+    min-width: 0;
+}
+
+.rc-usuario-datos strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.rc-usuario-datos small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.rc-btn-salir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #64748b;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #e2e8f0;
+
+    font-size: 13px;
+}
+
+.rc-btn-salir:hover {
+    background: var(--rc-primary);
+    border-color: var(--rc-primary);
+    color: #fff;
+}
+
+
+/* ==========================================
+   ENCABEZADO SUPERIOR
+========================================== */
+
+.rc-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    min-height: var(--rc-topbar-height);
+    padding: 14px 26px;
+
+    background: #fff;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-topbar-titulo {
+    min-width: 0;
+}
+
+.rc-topbar-titulo small {
+    display: block;
+    color: var(--rc-muted);
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.rc-topbar-titulo h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--rc-text);
+}
+
+.rc-topbar-derecha {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.rc-reloj {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.rc-reloj i {
+    color: var(--rc-primary);
+    font-size: 17px;
+}
+
+.rc-topbar-perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border-left: 1px solid var(--rc-border);
+    padding-left: 20px;
+}
+
+.rc-topbar-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--rc-primary-light);
+    color: var(--rc-primary);
+}
+
+.rc-topbar-perfil small {
+    display: block;
+    font-size: 10px;
+    color: var(--rc-muted);
+}
+
+.rc-topbar-perfil strong {
+    display: block;
+    color: var(--rc-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   TARJETAS DE ACCESO RAPIDO
+========================================== */
+
+.rc-panel .tarjeta-modulo {
+    width: 100%;
+    height: 100%;
+
+    padding: 24px;
+    text-align: left;
+
+    background: #fff;
+    color: var(--rc-text);
+
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius);
+
+    box-shadow: var(--rc-shadow);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.rc-panel .tarjeta-modulo:hover {
+    border-color: var(--rc-primary);
+    transform: translateY(-3px);
+}
+
+.rc-panel .icono-modulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--rc-primary-light);
+    color: var(--rc-primary);
+
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.rc-panel .tarjeta-modulo h5 {
+    color: var(--rc-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.rc-panel .tarjeta-modulo p {
+    color: var(--rc-muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   UNIFICACION DE MODULOS EXISTENTES
+========================================== */
+
+.rc-panel .caja-panel {
+    background: #fff;
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius);
+    box-shadow: var(--rc-shadow);
+}
+
+.rc-panel .indicador-turno {
+    background: #fff;
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius);
+}
+
+.rc-panel .menu-pestana.activa {
+    background: var(--rc-primary);
+    color: #fff;
+    border-color: var(--rc-primary);
+}
+
+.rc-panel .cabecera-caja h3 {
+    color: var(--rc-text);
+    font-weight: 750;
+}
+
+
+/* ==========================================
+   MENU RESPONSIVE
+========================================== */
+
+.rc-menu-movil {
+    display: none;
+}
+
+@media (max-width: 991px) {
+
+    .rc-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rc-sidebar {
+        position: static;
+        height: auto;
+        padding: 13px 18px;
+    }
+
+    .rc-sidebar-marca {
+        padding: 0;
+        border: none;
+    }
+
+    .rc-menu-movil {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-left: auto;
+
+        background: #334155;
+        color: #fff;
+
+        border: none;
+        border-radius: 8px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 24px;
+    }
+
+    .rc-sidebar-menu,
+    .rc-sidebar-etiqueta,
+    .rc-sidebar-footer {
+        display: none;
+    }
+
+    .rc-sidebar.rc-menu-abierto .rc-sidebar-menu {
+        display: flex;
+    }
+
+    .rc-sidebar.rc-menu-abierto .rc-sidebar-etiqueta,
+    .rc-sidebar.rc-menu-abierto .rc-sidebar-footer {
+        display: block;
+    }
+
+    .rc-topbar {
+        padding: 15px 18px;
+    }
+
+    .rc-contenido {
+        padding: 18px;
+    }
+
+    .rc-bienvenida h2 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* ==========================================
+   TELEFONOS
+========================================== */
+
+@media (max-width: 576px) {
+
+    .rc-login-card {
+        padding: 25px;
+    }
+
+    .rc-login-marca h1 {
+        font-size: 23px;
+    }
+
+    .rc-topbar-titulo h1 {
+        font-size: 16px;
+    }
+
+    .rc-topbar-derecha {
+        gap: 8px;
+    }
+
+    .rc-reloj {
+        display: none;
+    }
+
+    .rc-topbar-perfil {
+        padding-left: 10px;
+    }
+
+    .rc-topbar-avatar {
+        width: 30px;
+        height: 30px;
+    }
+
+    .rc-contenido {
+        padding: 14px;
+    }
+
+    .rc-bienvenida {
+        margin-bottom: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   ESTADO DE CONEXION WEBSOCKET
+========================================== */
+
+.realtime-indicador {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.realtime-punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94a3b8;
+    flex-shrink: 0;
+}
+
+.realtime-indicador:has(.realtime-conectado)
+.realtime-punto {
+    background: #198754;
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.12);
+}
+
+#estadoTiempoReal.realtime-conectado {
+    color: #198754;
+}
+
+@media (max-width: 768px) {
+
+    #estadoTiempoReal {
+        display: none;
+    }
+
+}
+
+
